@@ -43,6 +43,10 @@ class FileRowTest(unittest.TestCase):
         self.assertEqual(row["thumbnail_width"], 640)
         self.assertEqual(row["source_url"], "https://commons.wikimedia.org/wiki/File:Ryogoku Great Sumo Hall.jpg")
 
+    def test_thumbnail_wider_than_asked(self):
+        info = {"thumburl": "https://thumb.wikimedia.org/a/ab/X.jpg/960px-X.jpg?utm_source=x", "thumbwidth": 640, "thumbheight": 480}
+        self.assertEqual(commons.thumbnail_size(info), (960, 720))
+
     def test_public_domain_without_restrictions(self):
         row = commons.file_row("Old map.png", page("Old map.png", LicenseShortName="Public domain", AttributionRequired="false", Copyrighted="False"))
         self.assertEqual((row["attribution_required"], row["copyrighted"], row["restrictions"], row["artist"]), (False, False, [], None))
