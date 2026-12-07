@@ -1,0 +1,65 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title: 画像
+description: |-
+  国（P17）が日本の Wikidata の項目に付いた画像（P18）の、Wikimedia Commons のファイルの情報です。1 行が 1 ファイルです。
+
+  - 画像を表示するときは、作者（`artist`）・ライセンス（`license`）・元のページ（`source_url`）を画像の近くに表示してください。多くの画像は CC BY・CC BY-SA などで、表示がライセンスの条件です
+  - `restrictions` に `personality` がある画像には人が写っています。写っている人の権利（肖像権など）は、ライセンスとは別に守る必要があります
+  - Wikidata の項目とは `wikidata.items.statement` の P18 の文の値（`value`）で結合します
+sources:
+  - commons
+primary_key: [file_name]
+columns:
+  - name: file_name
+    title: ファイル名
+    description: Commons のファイル名（「File:」を除いたもの）。Wikidata の P18 の値と同じ
+  - name: mime
+    title: 形式
+    description: image/jpeg・image/png・image/svg+xml など
+    dimension: categorical
+  - name: width
+    title: 幅（ピクセル）
+  - name: height
+    title: 高さ（ピクセル）
+  - name: size_bytes
+    title: ファイルの大きさ（バイト）
+  - name: image_url
+    title: 画像の URL
+    description: 元の大きさの画像。大きいので、一覧や地図には thumbnail_url を使う
+  - name: thumbnail_url
+    title: 縮小画像の URL
+    description: 幅 640 ピクセルに縮めた画像。元の幅が 640 より小さい画像は元の画像
+  - name: thumbnail_width
+    title: 縮小画像の幅
+  - name: thumbnail_height
+    title: 縮小画像の高さ
+  - name: artist
+    title: 作者
+    description: 作者の名前（HTML のタグを除いた文字）。表示するときの作者の表記に使う
+  - name: artist_html
+    title: 作者（HTML）
+    description: Commons の作者の欄の HTML。作者のページへのリンクを含むことがある
+  - name: credit
+    title: 出典の表記
+    description: Commons の出典の欄（「自分の作品」など、HTML のタグを除いた文字）
+  - name: license
+    title: ライセンス
+    description: CC BY-SA 4.0・CC BY 2.0・CC0・Public domain など
+    dimension: categorical
+  - name: license_url
+    title: ライセンスの URL
+  - name: usage_terms
+    title: 利用条件
+    description: ライセンスの正式な名前
+  - name: attribution_required
+    title: 表示が必要
+    description: true なら作者とライセンスの表示がライセンスの条件
+  - name: copyrighted
+    title: 著作権あり
+    description: false はパブリックドメイン
+  - name: restrictions
+    title: 注意書き
+    description: ライセンスとは別の注意。personality（人が写っている）、trademark（商標が写っている）、insignia（記章）など
+  - name: source_url
+    title: 出典 URL
+    description: Commons のファイルのページ。作者とライセンスの詳細がある

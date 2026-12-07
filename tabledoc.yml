@@ -1,0 +1,30 @@
+$schema: https://tabledoc.queria.io/schemas/dataset/v1.json
+name: wikimedia_commons
+title: Wikimedia Commons
+description: |-
+  国（P17）が日本の Wikidata の項目に付いた画像の、Wikimedia Commons での URL・大きさ・作者・ライセンスです。施設・寺社・駅・山などの写真を、作者とライセンスの表示つきで使うためのデータです。毎月更新します。
+
+  出典：Wikimedia Commons。表のデータ（ファイルの情報）は Commons のページから取ったものです。画像そのものはこのデータセットに含まず、ライセンスは画像ごとに異なります。
+topics:
+  - Wikimedia Commons
+  - Wikidata
+  - 画像
+  - 写真
+  - 施設
+  - ランドマーク
+  - ライセンス
+language: ja
+sources:
+  - id: commons
+    title: Wikimedia Commons
+    url: https://commons.wikimedia.org/
+contributors:
+  - id: commons
+    title: Wikimedia Commons contributors
+    url: https://commons.wikimedia.org/
+    roles:
+      - rightsHolder
+update_frequency: monthly
+schemas:
+  - name: files
+    title: ファイル
