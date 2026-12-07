@@ -8,6 +8,7 @@
 import gzip
 import json
 import logging
+import re
 import threading
 import time
 from collections.abc import Callable, Iterator
@@ -36,6 +37,8 @@ FILE_PATH_PREFIX = "http://commons.wikimedia.org/wiki/Special:FilePath/"
 BATCH_SIZE = 50
 # 一覧や地図のカードに出す大きさの縮小画像を、幅を決めて作らせる
 THUMBNAIL_WIDTH = 640
+# 縮小画像の URL のファイル名の頭にある幅 (…/960px-Name.jpg)
+_THUMB_WIDTH = re.compile(r"/(\d+)px-[^/]*$")
 METADATA_KEYS = (
     "Artist", "Credit", "LicenseShortName", "LicenseUrl", "AttributionRequired",
     "Copyrighted", "Restrictions", "UsageTerms",
@@ -153,6 +156,17 @@ def _flag(value: str | None) -> bool | None:
     return None if value is None else value.strip().lower() == "true"
 
 
+def thumbnail_size(info: dict) -> tuple[int | None, int | None]:
+    """縮小画像の実際の大きさ。Commons は頼んだ幅 (thumbwidth) より大きい決まった幅 (960px など) の画像の URL を
+    返すことがあるので、URL の「960px-」の幅を使い、高さは縦横比で計算する。"""
+    width, height = info.get("thumbwidth"), info.get("thumbheight")
+    found = _THUMB_WIDTH.search(info.get("thumburl") or "")
+    if not found or not width or not height:
+        return width, height
+    actual = int(found.group(1))
+    return actual, round(height * actual / width)
+
+
 def file_row(name: str, page: dict) -> dict | None:
     """imageinfo のページを、頼んだ名前（P18 の値）の 1 行にする。無いファイルは None。"""
     if page.get("missing") or page.get("invalid") or not page.get("imageinfo"):
@@ -168,8 +182,7 @@ def file_row(name: str, page: dict) -> dict | None:
         "size_bytes": info.get("size"),
         "image_url": info.get("url"),
         "thumbnail_url": info.get("thumburl"),
-        "thumbnail_width": info.get("thumbwidth"),
-        "thumbnail_height": info.get("thumbheight"),
+        **dict(zip(("thumbnail_width", "thumbnail_height"), thumbnail_size(info))),
         "artist": plain_text(meta.get("Artist")),
         "artist_html": meta.get("Artist"),
         "credit": plain_text(meta.get("Credit")),

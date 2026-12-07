@@ -28,7 +28,7 @@ columns:
     description: 元の大きさの画像。大きいので、一覧や地図には thumbnail_url を使う
   - name: thumbnail_url
     title: 縮小画像の URL
-    description: 幅 640 ピクセルに縮めた画像。元の幅が 640 より小さい画像は元の画像
+    description: 幅 640 ピクセル以上の縮小画像。Commons が決まった幅（960 ピクセルなど）に丸めるので、幅は thumbnail_width を見る。元の幅が小さい画像は元の画像
   - name: thumbnail_width
     title: 縮小画像の幅
   - name: thumbnail_height
