@@ -88,8 +88,11 @@ def japan_image_names() -> list[str]:
     return sorted(names)
 
 
-def get_imageinfo(names: list[str]) -> list[dict]:
-    """imageinfo でファイルの情報を取る。ページの一覧（formatversion 2）を返す。"""
+def get_imageinfo(names: list[str]) -> list[tuple[str, dict]]:
+    """imageinfo でファイルの情報を取る。頼んだ名前とページ（formatversion 2）の組を返す。
+
+    転送されたファイルは転送先の情報を返す。名前は Wikidata の P18 と結べるよう、頼んだ名前のままにする。
+    """
     _pace()
     body = json.loads(
         _post(
@@ -102,13 +105,29 @@ def get_imageinfo(names: list[str]) -> list[dict]:
                 "iiprop": "url|size|mime|extmetadata",
                 "iiurlwidth": str(THUMBNAIL_WIDTH),
                 "iiextmetadatafilter": "|".join(METADATA_KEYS),
+                "redirects": "1",
                 "titles": "|".join(f"File:{name}" for name in names),
             },
         )
     )
     if "error" in body:
         raise RuntimeError(f"imageinfo: {body['error']}")
-    return body.get("query", {}).get("pages", [])
+    return pages_by_name(names, body.get("query", {}))
+
+
+def pages_by_name(names: list[str], query: dict) -> list[tuple[str, dict]]:
+    """API が書き直した名前（normalized・redirects）をたどり、頼んだ名前ごとのページを返す。"""
+    renamed = {item["from"]: item["to"] for key in ("normalized", "redirects") for item in query.get(key, [])}
+    pages = {page["title"]: page for page in query.get("pages", [])}
+
+    def resolve(title: str) -> str:
+        seen = set()
+        while title in renamed and title not in seen:
+            seen.add(title)
+            title = renamed[title]
+        return title
+
+    return [(name, pages[title]) for name in names if (title := resolve(f"File:{name}")) in pages]
 
 
 class _Text(HTMLParser):
@@ -134,15 +153,15 @@ def _flag(value: str | None) -> bool | None:
     return None if value is None else value.strip().lower() == "true"
 
 
-def file_row(page: dict) -> dict | None:
-    """imageinfo のページを 1 行にする。無いファイルは None。"""
+def file_row(name: str, page: dict) -> dict | None:
+    """imageinfo のページを、頼んだ名前（P18 の値）の 1 行にする。無いファイルは None。"""
     if page.get("missing") or page.get("invalid") or not page.get("imageinfo"):
         return None
     info = page["imageinfo"][0]
     meta = {key: (value or {}).get("value") for key, value in (info.get("extmetadata") or {}).items()}
     restrictions = meta.get("Restrictions")
     return {
-        "file_name": page["title"].removeprefix("File:"),
+        "file_name": name,
         "mime": info.get("mime"),
         "width": info.get("width"),
         "height": info.get("height"),
@@ -172,7 +191,7 @@ def batches(names: list[str], size: int = BATCH_SIZE) -> Iterator[list[str]]:
 def download_files(
     names: list[str] | None = None,
     output_dir: Path = OUTPUT_DIR,
-    fetch: Callable[[list[str]], list[dict]] = get_imageinfo,
+    fetch: Callable[[list[str]], list[tuple[str, dict]]] = get_imageinfo,
 ) -> int:
     """画像の情報を取り、file.ndjson.gz を書き直す。0 件なら前回の出力を残す。"""
     names = japan_image_names() if names is None else names
@@ -189,8 +208,7 @@ def download_files(
         )
         chunks = list(batches(names))
         for number, pages in enumerate(executor.map(fetch, chunks), 1):
-            # 名前の書き方が違う同じファイル（大文字・小文字の先頭など）は 1 行にする
-            for row in sorted(filter(None, map(file_row, pages)), key=lambda r: r["file_name"]):
+            for row in sorted(filter(None, (file_row(name, page) for name, page in pages)), key=lambda r: r["file_name"]):
                 if row["file_name"] in seen:
                     continue
                 seen.add(row["file_name"])
