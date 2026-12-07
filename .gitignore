@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# dbt
+target/
+dbt_packages/
+dbt_internal_packages/
+logs/
+.user.yml
+package-lock.yml
+
+# DuckLake
+.queria/
+
+# Environment
+.env
+
+# Data
+data/
+*.duckdb
+dist/
+
+# fdl checkout の作業カタログ
+.fdl/
+
+# 共通のスクリプト (git clone https://github.com/queria-io/dataset-shared.git shared)
+shared
+.pytest_cache/
