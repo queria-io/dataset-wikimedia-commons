@@ -12,7 +12,7 @@ primary_key: [file_name]
 columns:
   - name: file_name
     title: ファイル名
-    description: Commons のファイル名（「File:」を除いたもの）。Wikidata の P18 の値と同じ
+    description: Commons のファイル名（「File:」を除いたもの）。Wikidata の P18 の値と同じ。P18 の名前が別のファイルへの転送のときは、転送先のファイルの情報が入る
   - name: mime
     title: 形式
     description: image/jpeg・image/png・image/svg+xml など
@@ -38,7 +38,7 @@ columns:
     description: 作者の名前（HTML のタグを除いた文字）。表示するときの作者の表記に使う
   - name: artist_html
     title: 作者（HTML）
-    description: Commons の作者の欄の HTML。作者のページへのリンクを含むことがある
+    description: Commons の作者の欄の HTML。作者のページへのリンクを含むことがある。誰でも書ける欄なので、画面に出すときは許可したタグ（a など）以外を取り除いてから使う
   - name: credit
     title: 出典の表記
     description: Commons の出典の欄（「自分の作品」など、HTML のタグを除いた文字）

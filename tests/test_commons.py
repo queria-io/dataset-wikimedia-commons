@@ -34,7 +34,7 @@ KOKUGIKAN = page(
 
 class FileRowTest(unittest.TestCase):
     def test_row(self):
-        row = commons.file_row(KOKUGIKAN)
+        row = commons.file_row("Ryogoku Great Sumo Hall.jpg", KOKUGIKAN)
         self.assertEqual(row["file_name"], "Ryogoku Great Sumo Hall.jpg")
         self.assertEqual(row["artist"], "Example & friends")
         self.assertIn("User:Example", row["artist_html"])
@@ -44,11 +44,25 @@ class FileRowTest(unittest.TestCase):
         self.assertEqual(row["source_url"], "https://commons.wikimedia.org/wiki/File:Ryogoku Great Sumo Hall.jpg")
 
     def test_public_domain_without_restrictions(self):
-        row = commons.file_row(page("Old map.png", LicenseShortName="Public domain", AttributionRequired="false", Copyrighted="False"))
+        row = commons.file_row("Old map.png", page("Old map.png", LicenseShortName="Public domain", AttributionRequired="false", Copyrighted="False"))
         self.assertEqual((row["attribution_required"], row["copyrighted"], row["restrictions"], row["artist"]), (False, False, [], None))
 
     def test_missing_file(self):
-        self.assertIsNone(commons.file_row({"title": "File:Nope.jpg", "missing": True}))
+        self.assertIsNone(commons.file_row("Nope.jpg", {"title": "File:Nope.jpg", "missing": True}))
+
+
+class PagesByNameTest(unittest.TestCase):
+    def test_follows_normalized_and_redirects(self):
+        query = {
+            "normalized": [{"from": "File:old_name.jpg", "to": "File:Old name.jpg"}],
+            "redirects": [{"from": "File:Old name.jpg", "to": "File:New name.jpg"}],
+            "pages": [page("New name.jpg"), page("Plain.jpg"), {"title": "File:Gone.jpg", "missing": True}],
+        }
+        pairs = commons.pages_by_name(["old_name.jpg", "Plain.jpg", "Gone.jpg"], query)
+        self.assertEqual([(name, p["title"]) for name, p in pairs], [
+            ("old_name.jpg", "File:New name.jpg"), ("Plain.jpg", "File:Plain.jpg"), ("Gone.jpg", "File:Gone.jpg"),
+        ])
+        self.assertEqual(commons.file_row(*pairs[0])["file_name"], "old_name.jpg")
 
 
 class DownloadTest(unittest.TestCase):
@@ -56,7 +70,7 @@ class DownloadTest(unittest.TestCase):
         names = [f"F{n:03}.jpg" for n in range(120)]
 
         def fake_fetch(batch):
-            return [page(name, LicenseShortName="CC0") for name in reversed(batch)] + [{"title": "File:Gone.jpg", "missing": True}]
+            return [(name, page(name, LicenseShortName="CC0")) for name in reversed(batch)] + [("Gone.jpg", {"title": "File:Gone.jpg", "missing": True})]
 
         with tempfile.TemporaryDirectory() as tmp:
             self.assertEqual(commons.download_files(names, Path(tmp), fetch=fake_fetch), 120)
