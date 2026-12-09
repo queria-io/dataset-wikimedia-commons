@@ -1,10 +1,17 @@
 $schema: https://tabledoc.queria.io/schemas/dataset/v1.json
 name: wikimedia_commons
-title: Wikimedia Commons
-description: |-
-  国（P17）が日本の Wikidata の項目に付いた画像の、Wikimedia Commons での URL・大きさ・作者・ライセンスです。施設・寺社・駅・山などの写真を、作者とライセンスの表示つきで使うためのデータです。毎月更新します。
+title:
+  ja: Wikimedia Commons
+  en: Wikimedia Commons
+description:
+  ja: |-
+    国（P17）が日本の Wikidata の項目に付いた画像の、Wikimedia Commons での URL・大きさ・作者・ライセンスです。施設・寺社・駅・山などの写真を、作者とライセンスの表示つきで使うためのデータです。毎月更新します。
 
-  出典：Wikimedia Commons。表のデータ（ファイルの情報）は Commons のページから取ったものです。画像そのものはこのデータセットに含まず、ライセンスは画像ごとに異なります。
+    出典：Wikimedia Commons。表のデータ（ファイルの情報）は Commons のページから取ったものです。画像そのものはこのデータセットに含まず、ライセンスは画像ごとに異なります。
+  en: |-
+    The URL, size, author and license on Wikimedia Commons of the images attached to Wikidata items whose country (P17) is Japan. It is data for using photos of facilities, temples and shrines, stations, mountains and others with the author and license shown. Updated every month.
+
+    Source: Wikimedia Commons. The table data (file information) is taken from Commons pages. The images themselves are not included in this dataset, and the license differs for each image.
 topics:
   - Wikimedia Commons
   - Wikidata
