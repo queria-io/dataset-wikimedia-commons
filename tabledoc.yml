@@ -33,5 +33,5 @@ contributors:
       - rightsHolder
 update_frequency: monthly
 schemas:
-  - name: files
-    title: ファイル
+  - name: images
+    title: 画像

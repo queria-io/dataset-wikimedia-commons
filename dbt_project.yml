@@ -7,12 +7,18 @@ model-paths: ["models"]
 macro-paths: ["macros", "shared/macros"]
 clean-targets: ["target", "dbt_packages"]
 
+vars:
+  public_names: true
+
 models:
   wikimedia_commons:
     +database: wikimedia_commons
     +materialized: view
-    files:
+    images:
+      # raw は取得したまま、stg は列名の付け替え。どちらも mart の SQL に展開し、テーブルは作らない
       raw:
-        +materialized: table
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
       mart:
         +materialized: table
