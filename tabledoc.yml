@@ -5,9 +5,9 @@ title:
   en: Wikimedia Commons
 description:
   ja: |-
-    国（P17）が日本の Wikidata の項目に付いた画像の、Wikimedia Commons での URL・大きさ・作者・ライセンスです。施設・寺社・駅・山などの写真を、作者とライセンスの表示つきで使うためのデータです。毎月更新します。
+    国（P17）が日本の Wikidata の項目に付いた画像の、Wikimedia Commons での URL・大きさ・作者・ライセンスです。施設・寺社・駅・山などの写真を、作者とライセンスを表示して使うときに参照します。毎月更新します。
 
-    出典：Wikimedia Commons。表のデータ（ファイルの情報）は Commons のページから取ったものです。画像そのものはこのデータセットに含まず、ライセンスは画像ごとに異なります。
+    出典：Wikimedia Commons。テーブルのデータ（ファイルの情報）は、Commons のページから取得したものです。画像そのものはこのデータセットに含まず、ライセンスは画像ごとに異なります。
   en: |-
     The URL, size, author and license on Wikimedia Commons of the images attached to Wikidata items whose country (P17) is Japan. It is data for using photos of facilities, temples and shrines, stations, mountains and others with the author and license shown. Updated every month.
 
