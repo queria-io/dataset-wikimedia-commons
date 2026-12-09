@@ -1,11 +1,20 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 画像
-description: |-
-  国（P17）が日本の Wikidata の項目に付いた画像（P18）の、Wikimedia Commons のファイルの情報です。1 行が 1 ファイルです。
+title:
+  ja: 画像
+  en: Images
+description:
+  ja: |-
+    国（P17）が日本の Wikidata の項目に付いた画像（P18）の、Wikimedia Commons のファイルの情報です。1 行が 1 ファイルです。
 
-  - 画像を表示するときは、作者（`artist`）・ライセンス（`license`）・元のページ（`source_url`）を画像の近くに表示してください。多くの画像は CC BY・CC BY-SA などで、表示がライセンスの条件です
-  - `restrictions` に `personality` がある画像には人が写っています。写っている人の権利（肖像権など）は、ライセンスとは別に守る必要があります
-  - Wikidata の項目とは `wikidata.items.statement` の P18 の文の値（`value`）で結合します
+    - 画像を表示するときは、作者（`artist`）・ライセンス（`license`）・元のページ（`source_url`）を画像の近くに表示してください。多くの画像は CC BY・CC BY-SA などで、これらの表示がライセンスの条件です
+    - `restrictions` に `personality` がある画像には、人が写っています。写っている人の権利（肖像権など）は、ライセンスとは別に守る必要があります
+    - Wikidata の項目とは、`wikidata.items.statements` の P18 の文の値（`value`）で結合します
+  en: |-
+    Information about the Wikimedia Commons files of the images (P18) attached to Wikidata items whose country (P17) is Japan. Each row is one file.
+
+    - When you display an image, show the author (`artist`), the license (`license`), and the original page (`source_url`) near it. Many images are under licenses such as CC BY and CC BY-SA, and displaying these is a condition of the license.
+    - Images with `personality` in `restrictions` show people. The rights of the people shown (such as the right to one's image) must be respected separately from the license.
+    - Join to a Wikidata item on the value (`value`) of the P18 statement in `wikidata.items.statements`.
 sources:
   - commons
 primary_key: [file_name]
@@ -13,7 +22,7 @@ columns:
   - name: file_name
     title: ファイル名
     description: Commons のファイル名（「File:」を除いたもの）。Wikidata の P18 の値と同じ。P18 の名前が別のファイルへの転送のときは、転送先のファイルの情報が入る
-  - name: mime
+  - name: media_type
     title: 形式
     description: image/jpeg・image/png・image/svg+xml など
     dimension: categorical
@@ -51,10 +60,10 @@ columns:
   - name: usage_terms
     title: 利用条件
     description: ライセンスの正式な名前
-  - name: attribution_required
+  - name: is_attribution_required
     title: 表示が必要
     description: true なら作者とライセンスの表示がライセンスの条件
-  - name: copyrighted
+  - name: is_copyrighted
     title: 著作権あり
     description: false はパブリックドメイン
   - name: restrictions
