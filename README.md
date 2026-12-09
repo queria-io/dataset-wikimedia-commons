@@ -28,8 +28,8 @@ SELECT
     f.artist,
     f.license,
     f.source_url
-FROM wikidata.items.item AS i
-JOIN wikidata.items.statement AS s
+FROM wikidata.items.items AS i
+JOIN wikidata.items.statements AS s
     ON s.id = i.id AND s.property = 'P18' AND s.rank <> 'deprecated'
 JOIN wikimedia_commons.images.files AS f
     ON f.file_name = s.value
