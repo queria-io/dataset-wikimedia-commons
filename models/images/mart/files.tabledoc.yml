@@ -13,7 +13,7 @@ columns:
   - name: file_name
     title: ファイル名
     description: Commons のファイル名（「File:」を除いたもの）。Wikidata の P18 の値と同じ。P18 の名前が別のファイルへの転送のときは、転送先のファイルの情報が入る
-  - name: mime
+  - name: media_type
     title: 形式
     description: image/jpeg・image/png・image/svg+xml など
     dimension: categorical
@@ -51,10 +51,10 @@ columns:
   - name: usage_terms
     title: 利用条件
     description: ライセンスの正式な名前
-  - name: attribution_required
+  - name: is_attribution_required
     title: 表示が必要
     description: true なら作者とライセンスの表示がライセンスの条件
-  - name: copyrighted
+  - name: is_copyrighted
     title: 著作権あり
     description: false はパブリックドメイン
   - name: restrictions

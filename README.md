@@ -14,7 +14,7 @@
 
 | テーブル | 内容 |
 | --- | --- |
-| `files.file` | 1 行が 1 ファイル。ファイル名、形式、大きさ、画像と縮小画像（幅 640 ピクセル）の URL、作者、ライセンス、表示の要否、注意書き、出典 URL |
+| `images.files` | 1 行が 1 ファイル。ファイル名、形式、大きさ、画像と縮小画像（幅 640 ピクセル）の URL、作者、ライセンス、表示の要否、注意書き、出典 URL |
 
 ## 使い方
 
@@ -31,7 +31,7 @@ SELECT
 FROM wikidata.items.item AS i
 JOIN wikidata.items.statement AS s
     ON s.id = i.id AND s.property = 'P18' AND s.rank <> 'deprecated'
-JOIN wikimedia_commons.files.file AS f
+JOIN wikimedia_commons.images.files AS f
     ON f.file_name = s.value
 WHERE i.id = 'Q176821';
 ```
@@ -40,7 +40,7 @@ WHERE i.id = 'Q176821';
 
 ```sql
 SELECT license, count(*) AS files
-FROM wikimedia_commons.files.file
+FROM wikimedia_commons.images.files
 WHERE NOT list_contains(restrictions, 'personality')
 GROUP BY ALL
 ORDER BY files DESC;
