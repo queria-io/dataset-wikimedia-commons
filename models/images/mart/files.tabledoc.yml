@@ -20,55 +20,119 @@ sources:
 primary_key: [file_name]
 columns:
   - name: file_name
-    title: ファイル名
-    description: Commons のファイル名（「File:」を除いたもの）。Wikidata の P18 の値と同じ。P18 の名前が別のファイルへの転送のときは、転送先のファイルの情報が入る
+    title:
+      ja: ファイル名
+      en: File name
+    description:
+      ja: Commons のファイル名（「File:」を除いたもの）。Wikidata の P18 の値と同じ。P18 の名前が別のファイルへの転送のときは、転送先のファイルの情報が入る
+      en: Commons file name (without "File:"). Same as the value of P18 in Wikidata. When the P18 name is a redirect to another file, holds the information of the redirect target file
   - name: media_type
-    title: 形式
-    description: image/jpeg・image/png・image/svg+xml など
+    title:
+      ja: 形式
+      en: Format
+    description:
+      ja: image/jpeg・image/png・image/svg+xml など
+      en: image/jpeg, image/png, image/svg+xml, etc.
     dimension: categorical
   - name: width
-    title: 幅（ピクセル）
+    title:
+      ja: 幅（ピクセル）
+      en: Width (pixels)
   - name: height
-    title: 高さ（ピクセル）
+    title:
+      ja: 高さ（ピクセル）
+      en: Height (pixels)
   - name: size_bytes
-    title: ファイルの大きさ（バイト）
+    title:
+      ja: ファイルの大きさ（バイト）
+      en: File size (bytes)
   - name: image_url
-    title: 画像の URL
-    description: 元の大きさの画像。大きいので、一覧や地図には thumbnail_url を使う
+    title:
+      ja: 画像の URL
+      en: Image URL
+    description:
+      ja: 元の大きさの画像。大きいので、一覧や地図には thumbnail_url を使う
+      en: Image at its original size. It is large, so use thumbnail_url for lists and maps
   - name: thumbnail_url
-    title: 縮小画像の URL
-    description: 幅 640 ピクセル以上の縮小画像。Commons が決まった幅（960 ピクセルなど）に丸めるので、幅は thumbnail_width を見る。元の幅が小さい画像は元の画像
+    title:
+      ja: 縮小画像の URL
+      en: Thumbnail image URL
+    description:
+      ja: 幅 640 ピクセル以上の縮小画像。Commons が決まった幅（960 ピクセルなど）に丸めるので、幅は thumbnail_width を見る。元の幅が小さい画像は元の画像
+      en: Thumbnail image 640 pixels wide or more. Commons rounds to fixed widths (such as 960 pixels), so see thumbnail_width for the width. Images with a small original width are the original image
   - name: thumbnail_width
-    title: 縮小画像の幅
+    title:
+      ja: 縮小画像の幅
+      en: Thumbnail image width
   - name: thumbnail_height
-    title: 縮小画像の高さ
+    title:
+      ja: 縮小画像の高さ
+      en: Thumbnail image height
   - name: artist
-    title: 作者
-    description: 作者の名前（HTML のタグを除いた文字）。表示するときの作者の表記に使う
+    title:
+      ja: 作者
+      en: Author
+    description:
+      ja: 作者の名前（HTML のタグを除いた文字）。表示するときの作者の表記に使う
+      en: Name of the author (text with HTML tags removed). Used for the author credit when displaying
   - name: artist_html
-    title: 作者（HTML）
-    description: Commons の作者の欄の HTML。作者のページへのリンクを含むことがある。誰でも書ける欄なので、画面に出すときは許可したタグ（a など）以外を取り除いてから使う
+    title:
+      ja: 作者（HTML）
+      en: Author (HTML)
+    description:
+      ja: Commons の作者の欄の HTML。作者のページへのリンクを含むことがある。誰でも書ける欄なので、画面に出すときは許可したタグ（a など）以外を取り除いてから使う
+      en: HTML of the Commons author field. May contain a link to the author's page. Anyone can write in this field, so remove everything except allowed tags (such as a) before showing it on screen
   - name: credit
-    title: 出典の表記
-    description: Commons の出典の欄（「自分の作品」など、HTML のタグを除いた文字）
+    title:
+      ja: 出典の表記
+      en: Source attribution
+    description:
+      ja: Commons の出典の欄（「自分の作品」など、HTML のタグを除いた文字）
+      en: Commons source field (text without HTML tags, such as "自分の作品" (own work))
   - name: license
-    title: ライセンス
-    description: CC BY-SA 4.0・CC BY 2.0・CC0・Public domain など
+    title:
+      ja: ライセンス
+      en: License
+    description:
+      ja: CC BY-SA 4.0・CC BY 2.0・CC0・Public domain など
+      en: CC BY-SA 4.0, CC BY 2.0, CC0, Public domain, etc.
     dimension: categorical
   - name: license_url
-    title: ライセンスの URL
+    title:
+      ja: ライセンスの URL
+      en: License URL
   - name: usage_terms
-    title: 利用条件
-    description: ライセンスの正式な名前
+    title:
+      ja: 利用条件
+      en: Terms of use
+    description:
+      ja: ライセンスの正式な名前
+      en: Official name of the license
   - name: is_attribution_required
-    title: 表示が必要
-    description: true なら作者とライセンスの表示がライセンスの条件
+    title:
+      ja: 表示が必要
+      en: Display required
+    description:
+      ja: true なら作者とライセンスの表示がライセンスの条件
+      en: If true, displaying the author and license is a condition of the license
   - name: is_copyrighted
-    title: 著作権あり
-    description: false はパブリックドメイン
+    title:
+      ja: 著作権あり
+      en: Copyrighted
+    description:
+      ja: false はパブリックドメイン
+      en: false means public domain
   - name: restrictions
-    title: 注意書き
-    description: ライセンスとは別の注意。personality（人が写っている）、trademark（商標が写っている）、insignia（記章）など
+    title:
+      ja: 注意書き
+      en: Caution note
+    description:
+      ja: ライセンスとは別の注意。personality（人が写っている）、trademark（商標が写っている）、insignia（記章）など
+      en: Cautions separate from the license. personality (people appear), trademark (trademarks appear), insignia (insignia), etc.
   - name: source_url
-    title: 出典 URL
-    description: Commons のファイルのページ。作者とライセンスの詳細がある
+    title:
+      ja: 出典 URL
+      en: Source URL
+    description:
+      ja: Commons のファイルのページ。作者とライセンスの詳細がある
+      en: Commons file page. Has details of the author and license
