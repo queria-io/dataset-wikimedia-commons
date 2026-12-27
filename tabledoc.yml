@@ -13,13 +13,22 @@ description:
 
     Source: Wikimedia Commons. The table data (file information) is taken from Commons pages. The images themselves are not included in this dataset, and the license differs for each image.
 topics:
-  - Wikimedia Commons
-  - Wikidata
-  - 画像
-  - 写真
-  - 施設
-  - ランドマーク
-  - ライセンス
+  ja:
+    - Wikimedia Commons
+    - Wikidata
+    - 画像
+    - 写真
+    - 施設
+    - ランドマーク
+    - ライセンス
+  en:
+    - Wikimedia Commons
+    - Wikidata
+    - images
+    - photographs
+    - facilities
+    - landmarks
+    - licenses
 language: ja
 sources:
   - id: commons
